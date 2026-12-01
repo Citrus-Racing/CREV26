@@ -1,0 +1,114 @@
+(footprint "72V Batt"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(property "Reference" "REF**"
+		(at -1 2.5 0)
+		(unlocked yes)
+		(layer "F.SilkS")
+		(uuid "ff0d3b81-e50a-4e86-9a86-4e0ccd83d0fb")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.1)
+			)
+		)
+	)
+	(property "Value" "72V Batt"
+		(at 0 1 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(uuid "5c4d5b94-d403-4a7c-b292-1c3dd6894ae5")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "a7eb8cb7-c9a1-4934-bdcf-ae3a049b6ac7")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "45fa1a24-58d2-45bf-bd15-57d5e67dd708")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(fp_text user "VBAT"
+		(at 0 10.5 0)
+		(unlocked yes)
+		(layer "F.SilkS")
+		(uuid "444e40ba-53b0-482a-a824-36f8d8696879")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.1)
+			)
+			(justify left bottom)
+		)
+	)
+	(fp_text user "GND"
+		(at 30.5 10 0)
+		(unlocked yes)
+		(layer "F.SilkS")
+		(uuid "9b4df976-0cf0-402a-9fea-86622f60c873")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.1)
+			)
+			(justify left bottom)
+		)
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 2.5 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(uuid "2d888069-4fa5-454e-82b7-39c79c0db109")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "1" thru_hole circle
+		(at 0 0)
+		(size 10 10)
+		(drill 4.3)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(zone_connect 2)
+		(uuid "243c5df9-0282-45b5-ad56-d9969eeae0cf")
+	)
+	(pad "2" thru_hole circle
+		(at 30.5 0)
+		(size 10 10)
+		(drill 4.3)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(zone_connect 2)
+		(uuid "23c0eda8-920f-49c6-a7f7-b353e4e2c49f")
+	)
+	(embedded_fonts no)
+)

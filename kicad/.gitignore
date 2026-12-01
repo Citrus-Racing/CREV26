@@ -1,0 +1,9 @@
+# KiCad files that are per-user, auto-generated or temporary
+*-backups/
+*.lck
+~*.lck
+fp-info-cache
+*.kicad_prl
+*.dsn
+*.ses
+_autosave-*
