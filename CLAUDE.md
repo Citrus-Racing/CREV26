@@ -78,6 +78,11 @@ If you ever have any questions about anything related to the setup just ask.
     - The motor starts at |effort| ≈ 0.42 (about 1.4 V) and stops below about 0.36 (about 1.2 V).
     - Above the dead band, steady forward speed ≈ 5990 rpm × (effort − 0.37): 775 rpm at 0.5 and 3769 rpm at 1.0.
     - Top speed (3769 rpm) is likely capped by the 3.3 V PWM. Scooter throttles normally reach full scale at about 4-5 V, and the motor should do about 4900 rpm.
+    - A bench note dated 2026-11-17 (motor not recorded) says:
+      - the motor starts spinning at a 1.28 V throttle;
+      - it reaches 3760 rpm at 3.3 V;
+      - **the motor cuts off at 3.87 V**, read here as a throttle above about 3.87 V shutting the controller off. That's likely the controller's throttle-fault protection.
+    - So a level shifter for more speed (roadmap 2.4) must stay below about 3.8 V. Verify the cut-off before relying on it, and don't assume the 4-5 V full scale is usable.
     - Reverse at −0.5 gave −464 rpm, about 60% of forward. The user confirms reverse is factory speed-limited; it's untested at −1.0.
     - Speed tracks the throttle closely on the way down too, so the controller appears to brake actively rather than let the motor coast.
 - **Current sensors**: wired on all 4 corners as of 2026-11-12, all listed in `utils/sensors.py`, all uncalibrated.

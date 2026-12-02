@@ -160,7 +160,7 @@ including from regenerative braking, and we want to measure that swing.
 | 2.1 | Sweep test on all four, both directions | Sweep CSVs exist for every corner, including reverse at −1.0 (untested so far) | | todo |
 | 2.2 | Effort→speed map and dead band per motor | A table gives start and stop effort, slope and top speed per corner and direction | | todo |
 | 2.3 | Step responses | Step CSVs exist at several efforts per corner (ramped, because the controller rejects hard steps) | | todo |
-| 2.4 | Investigate the 3.3 V throttle cap ⚡ | It's decided whether to level-shift or DAC the throttle to reach full scale (about 4900 rpm expected, 3769 rpm measured) | | todo |
+| 2.4 | Investigate the 3.3 V throttle cap ⚡ | It's decided whether to level-shift or DAC the throttle to reach full scale (about 4900 rpm expected, 3769 rpm measured). **Unconfirmed:** a 2026-11-17 bench note says the motor cuts off at a 3.87 V throttle, which would limit any level shifter to about 3.8 V. First confirm whether a cut-off exists and at what voltage (raise the throttle slowly past 3.3 V on a free-spinning motor), and record the result in `CLAUDE.md` | | todo |
 
 ## Phase 3: Motor models (no load)
 
