@@ -7,7 +7,7 @@ its KiCad changes and commits them here. Claude reviews designs, and edits them 
 
 | Board | Schematic saved in | PCB saved in |
 |---|---|---|
-| `Current_Source/` | KiCad 10 (rev 2) | KiCad 9 (rev 1, out of date) |
+| `Current_Source/` | KiCad 10 (rev 2) | none yet (rev 1 board deleted 2026-12-01) |
 
 - **On the bench PC:** KiCad 10.0.6 is the AppImage at `~/Applications/kicad-10.0.6-x86_64.AppImage`. The old system KiCad 7.0 program is no longer installed; only its library packages remain.
 - **To open the charger** (run it from your own terminal, since it stays open):
@@ -53,5 +53,5 @@ Claude drew it at the advisor's request. It shows the parts the board should use
 Status:
 
 - The connections were checked against the design with KiCad's netlist export, and ERC is clean. It hasn't had the advisor review (roadmap C.4f).
-- **The PCB (`.kicad_pcb`) is still rev 1 and doesn't match rev 2.** Don't update it from the schematic. Start the rev 2 layout fresh once the schematic is approved.
+- **There's no PCB yet.** The rev 1 `.kicad_pcb` was deleted on 2026-12-01 because it didn't match rev 2. It's still in git history, in commit `3c5d94e` and earlier. Start the rev 2 layout fresh once the schematic is approved.
 - Footprints are filled in for standard parts only. The electrolytics, film capacitors, inductors, fuse holder, ACS770 and terminal blocks still need footprints chosen to match the parts bought.
