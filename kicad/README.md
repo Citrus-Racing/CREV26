@@ -1,15 +1,15 @@
 # KiCad projects
 
 This folder holds one subfolder per board. The student who owns a board makes
-its KiCad changes and commits them here. Claude reviews designs but doesn't edit them.
+its KiCad changes and commits them here. Claude reviews designs, and edits them only when asked.
 
 ## KiCad version
 
 | Board | Schematic saved in | PCB saved in |
 |---|---|---|
-| `Current_Source/` | KiCad 10 | KiCad 9 |
+| `Current_Source/` | KiCad 10 (rev 2) | KiCad 9 (rev 1, out of date) |
 
-- The bench PC has KiCad 7.0, which can't open these files.
+- The bench PC's system KiCad is 7.0, which can't open these files. There's also a KiCad 10.0.6 AppImage in `~/Downloads/` that can.
 - Agree one version for the whole team before anyone upgrades (roadmap task I.4).
 - Saving in a newer KiCad converts a file so older versions can't open it.
 
@@ -27,10 +27,27 @@ Where it came from:
 
 Opening it:
 
-- Open `Current_Source_Schematic/Current_Source_Schematic.kicad_pro`.
-- The custom footprints are in `Citrus_Current_Source.pretty/`.
-- There's no symbol library file. The custom symbols live only inside the schematic, which opens fine, but they can't be placed in another design until they're exported to a `.kicad_sym`.
+- Open `Current_Source_Schematic/Current_Source_Schematic.kicad_pro` in KiCad 10.
+- The project symbol library `Citrus_Charger.kicad_sym` (listed in the project's `sym-lib-table`) holds the MP9488, which isn't in KiCad's own libraries.
+- The other symbols are KiCad 10 library parts.
+- `Citrus_Current_Source.pretty/` holds rev 1's custom footprints. Rev 2 doesn't use them yet.
 
-**Out of date.** It still shows the PIC16F1769 version and the old transistors
-and inductor. The soldered prototype uses an IXFP60N25X3M MOSFET and a Codaca
-CPER3231-101MC inductor, and its controller is changing (C.4a, C.4b).
+### Rev 2 schematic (drawn 2026-12-01)
+
+Claude drew it at the advisor's request. It shows the parts the board should use, not the soldered prototype.
+
+- **Power stage:** a synchronous buck. An IRS2008S drives two IRFB4227PBF MOSFETs through 10 Ω gate resistors. The inductor is a CPER3231-101MC (100 µH). Current is sensed by an ACS770LCB-050B, and an MBR20200CTG blocking diode feeds the bank.
+- **Input:** a PV-15A10F fuse and a P6KE120A TVS.
+- **Supplies:** 12 V comes from the pack through an MP9488 high-side buck. JP1 disconnects it so the board can be bench-tested from J3. A 7805 makes 5 V.
+- **Protection:**
+  - LM393 comparators detect overcurrent (about 17.6 A) and overvoltage (VBANK about 76 V). Either one sets a 74HC74 latch.
+  - The driver's SD line is wired-OR, and it's off unless the Nano drives EN high. The latch, the MANUAL STOP switch or the Nano can each turn it off.
+- **Controller:** an Arduino Nano (5 V). Program it only through a USB isolator.
+- **Notes on the sheet:** trip-point maths and Nano pin assignments.
+- **Spec field:** every part has a hidden `Spec` field (dielectric, ratings, part number) that shows up in BOM exports.
+
+Status:
+
+- The connections were checked against the design with KiCad's netlist export, and ERC is clean. It hasn't had the advisor review (roadmap C.4f).
+- **The PCB (`.kicad_pcb`) is still rev 1 and doesn't match rev 2.** Don't update it from the schematic. Start the rev 2 layout fresh once the schematic is approved.
+- Footprints are filled in for standard parts only. The electrolytics, film capacitors, inductors, fuse holder, ACS770 and terminal blocks still need footprints chosen to match the parts bought.

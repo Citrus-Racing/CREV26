@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "Citrus_Charger")(type "KiCad")(uri "${KIPRJMOD}/Citrus_Charger.kicad_sym")(options "")(descr "Project symbols for the supercap charger"))
+)
