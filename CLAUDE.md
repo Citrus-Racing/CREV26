@@ -110,7 +110,8 @@ If you ever have any questions about anything related to the setup just ask.
   - **Planned supercap bank:** 36 identical 2.7 V, 500 F cells (owned), soldered 6 in series per board with balancing, and 6 boards in series. That's about 13.9 F and 97.2 V max, storing about 36 kJ at 72 V.
     - A 10 A, 72 V-limited buck charger will charge it from the pack, and the motors will run from the bank.
     - The charger design is in `kicad/Current_Source/`, copied on 2026-12-01 from `Citrus-Racing/EV-Documentation` (`Schematics/Current_Source/`, commit `50f4251`), which holds its earlier history. It's a KiCad 10 schematic and KiCad 9 PCB.
-      - The system KiCad (7.0) can't open them. The KiCad 10.0.6 AppImage at `~/Downloads/kicad-10.0.6-x86_64.AppImage` can, and `<AppImage> kicad-cli ...` runs headless.
+      - KiCad on the bench PC is the 10.0.6 AppImage at `~/Applications/kicad-10.0.6-x86_64.AppImage`. The system KiCad 7.0 program is gone; only its library packages remain.
+      - `<AppImage> kicad-cli ...` runs headless. `<AppImage> <file>.kicad_pro` opens the GUI.
       - Use it to render (`sch export pdf`, then `pdftoppm` to PNG; there's no SVG converter installed), run ERC/DRC, and export netlists, writing the outputs to the scratchpad. None of this modifies the design files.
       - A different student now owns it (as of 2026-11-17).
       - The rev 2 schematic (2026-12-01, drawn by Claude at the user's request) is the target design; `kicad/README.md` summarizes it.

@@ -187,7 +187,7 @@ including from regenerative braking, and we want to measure that swing.
 | I.1 | Student onboarding README (**do first**: a new member just joined) | A new member can set up, run the panel and record a run without help | | todo |
 | I.2 | Shared data storage | There is an agreed place for CSVs (`data/` is git-ignored) | | todo |
 | I.3 | Git workflow | Branch and review rules for multiple contributors are written down | | todo |
-| I.4 | Agree a KiCad version | The team agrees on one KiCad version, which is installed on the bench PC. The charger schematic is KiCad 10 and its PCB KiCad 9. The bench PC's system KiCad is 7.0, but a KiCad 10.0.6 AppImage (in `~/Downloads/`) opens them, and Claude uses it to render and run ERC/DRC | | blocked (asking the students) |
+| I.4 | Agree a KiCad version | The team agrees on one KiCad version, which is installed on the bench PC. The charger schematic is KiCad 10 and its PCB KiCad 9. The bench PC runs KiCad 10.0.6 as an AppImage (`~/Applications/kicad-10.0.6-x86_64.AppImage`), which Claude also uses to render and run ERC/DRC | | blocked (asking the students) |
 
 ---
 

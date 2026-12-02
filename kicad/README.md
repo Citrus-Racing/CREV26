@@ -9,7 +9,11 @@ its KiCad changes and commits them here. Claude reviews designs, and edits them 
 |---|---|---|
 | `Current_Source/` | KiCad 10 (rev 2) | KiCad 9 (rev 1, out of date) |
 
-- The bench PC's system KiCad is 7.0, which can't open these files. There's also a KiCad 10.0.6 AppImage in `~/Downloads/` that can.
+- **On the bench PC:** KiCad 10.0.6 is the AppImage at `~/Applications/kicad-10.0.6-x86_64.AppImage`. The old system KiCad 7.0 program is no longer installed; only its library packages remain.
+- **To open the charger** (run it from your own terminal, since it stays open):
+  `~/Applications/kicad-10.0.6-x86_64.AppImage ~/FSAE_EV26/kicad/Current_Source/Current_Source_Schematic/Current_Source_Schematic.kicad_pro`
+  - Put `eeschema` or `pcbnew` before the file name to open that editor directly.
+  - Put `kicad-cli` before its arguments to run the command-line tools.
 - Agree one version for the whole team before anyone upgrades (roadmap task I.4).
 - Saving in a newer KiCad converts a file so older versions can't open it.
 
